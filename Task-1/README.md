@@ -1,8 +1,5 @@
 # 🚀 Task 1: Simple Responsive Landing Page
 
-**Student Name:** Student / Developer Submission  
-**Submission Date:** July 23, 2026  
-**Task:** Task 1 - HTML & CSS Responsive Landing Page  
 
 ---
 
