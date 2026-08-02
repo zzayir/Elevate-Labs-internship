@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 5 | Deploying Static Websites to GitHub Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="logo-icon">🚀</span> GitHub Pages Hub
+      </a>
+      <div class="header-badges">
+        <span class="status-indicator online">
+          <span class="dot"></span> Live Deployment Ready
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero-card glass-card">
+      <div class="hero-content">
+        <span class="pill-badge">Task 5 Deliverable</span>
+        <h1>Static Website Deployment via GitHub Pages</h1>
+        <p class="hero-text">
+          Learn how to host static HTML, CSS, and JavaScript applications for free with instant SSL certificates, custom domains, and automated GitHub Actions workflows.
+        </p>
+        <div class="hero-actions">
+          <a href="#workflow" class="btn btn-primary">Deployment Workflow</a>
+          <a href="#guide" class="btn btn-outline">Read Step-by-Step Guide</a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <div class="url-bar">
+          <span class="dots"><span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span></span>
+          <div class="url-input">
+            <span class="lock-icon">🔒</span> https://<span id="username-placeholder">yourusername</span>.github.io
+          </div>
+        </div>
+        <div class="preview-body">
+          <div class="deploy-status-box">
+            <div class="status-header">
+              <span class="check-icon">✓</span> GitHub Pages Deployment Successful
+            </div>
+            <p class="status-sub">Environment: gh-pages | Branch: main</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Git Deployment Terminal Commands -->
+    <section id="terminal" class="section">
+      <div class="section-title">
+        <h2>⚡ Quick Git Commands Reference</h2>
+        <p>Copy and run these commands to push your static site directly to GitHub.</p>
+      </div>
+
+      <div class="terminal-card glass-card">
+        <div class="terminal-header">
+          <span>bash — git deployment script</span>
+          <button id="btn-copy-git" class="btn btn-sm btn-outline">Copy Commands</button>
+        </div>
+        <pre class="terminal-body"><code id="git-commands"># 1. Initialize Git repository locally
+git init
+
+# 2. Add all static website files (index.html, style.css, script.js)
+git add .
+
+# 3. Commit changes
+git commit -m "Deploy initial static site to GitHub Pages"
+
+# 4. Link to your GitHub Repository
+git remote add origin https://github.com/yourusername/yourusername.github.io.git
+
+# 5. Push code to main branch
+git branch -M main
+git push -u origin main</code></pre>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Deployment Pipeline -->
+    <section id="workflow" class="section">
+      <div class="section-title">
+        <h2>🔄 GitHub Pages Deployment Workflow</h2>
+        <p>Follow these 4 core steps to publish any static web app to the web.</p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card glass-card">
+          <div class="step-number">01</div>
+          <h3>Create Repository</h3>
+          <p>Create a public repository named <code>&lt;username&gt;.github.io</code> for a user site or any repo name for a project site.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card glass-card">
+          <div class="step-number">02</div>
+          <h3>Push Source Files</h3>
+          <p>Push your static files (<code>index.html</code> must be in the root directory) using Git CLI or GitHub Desktop.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card glass-card">
+          <div class="step-number">03</div>
+          <h3>Enable GitHub Pages</h3>
+          <p>Navigate to <strong>Settings &rarr; Pages</strong>. Select <code>Deploy from a branch</code>, choose <code>main</code> branch, and click <strong>Save</strong>.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card glass-card">
+          <div class="step-number">04</div>
+          <h3>Access Live URL</h3>
+          <p>Within 1-2 minutes, your website is published live at <code>https://&lt;username&gt;.github.io</code> with HTTPS enabled!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Flight Deployment Checklist -->
+    <section id="checklist" class="section">
+      <div class="section-title">
+        <h2>📋 Deployment Readiness Checklist</h2>
+        <p>Interactive verification checklist before publishing your repository.</p>
+      </div>
+
+      <div class="checklist-card glass-card">
+        <ul class="checklist-items">
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-1" checked />
+            <label for="chk-1">
+              <strong>Root <code>index.html</code> file exists</strong> — GitHub Pages automatically looks for <code>index.html</code> as the entry point.
+            </label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-2" checked />
+            <label for="chk-2">
+              <strong>Relative Asset Paths</strong> — Ensure CSS/JS links use relative paths (e.g. <code>href="style.css"</code>, not <code>href="/style.css"</code>).
+            </label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-3" checked />
+            <label for="chk-3">
+              <strong>Public Repository Visibility</strong> — Free GitHub Pages requires the repository to be set to <em>Public</em>.
+            </label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-4" checked />
+            <label for="chk-4">
+              <strong>Viewport Meta Tag Included</strong> — Guarantees proper rendering across mobile and desktop devices.
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Task 5: GitHub Pages Deployment Studio. Built with HTML5, CSS3, & GitHub Actions.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
